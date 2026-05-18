@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julie Cao — CS Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── LEFT SIDEBAR NAV ── -->
+  <nav class="sidebar">
+    <div class="sidebar-top">
+      <div class="avatar-wrap">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Highland_cow_2009.jpg/800px-Highland_cow_2009.jpg"
+          alt="Profile"
+          class="avatar"
+        />
+      </div>
+      <h1 class="sidebar-name">Julie Cao</h1>
+      <p class="sidebar-title">Software Engineer & CS Student</p>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#bio" class="nav-link active">Bio</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Grazing cow animation -->
+    <div class="cow-stage">
+      <div class="cow-walker" id="cow-walker">
+        <svg class="cow-svg" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+          <!-- Tail — gentle downward droop -->
+          <path d="M10 20 Q4 29 7 39" stroke="#c9a07a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Body — original dimensions, shifted down 3 units -->
+          <rect x="9" y="18" width="30" height="18" rx="6" fill="#f5ede0"/>
+          <!-- Neck — matches body -->
+          <rect x="35" y="18" width="11" height="18" rx="4" fill="#f5ede0"/>
+          <!-- Spots -->
+          <ellipse cx="17" cy="23" rx="5" ry="4" fill="#3d2512" opacity="0.28"/>
+          <ellipse cx="28" cy="30" rx="4" ry="3" fill="#3d2512" opacity="0.22"/>
+          <!-- Udder -->
+          <ellipse cx="21" cy="37" rx="6" ry="3" fill="#f7b8cf"/>
+          <!-- Legs — moderate length, ends just above viewBox bottom -->
+          <rect class="leg leg-fl" x="38" y="33" width="5" height="13" rx="2.5" fill="#f5ede0"/>
+          <rect class="leg leg-bl" x="12" y="33" width="5" height="13" rx="2.5" fill="#e8d5bc"/>
+          <rect class="leg leg-fr" x="31" y="33" width="5" height="13" rx="2.5" fill="#f5ede0"/>
+          <rect class="leg leg-br" x="19" y="33" width="5" height="13" rx="2.5" fill="#e8d5bc"/>
+          <!-- Head group — sits 5 units above body top for natural cow look -->
+          <g class="cow-head">
+            <rect x="40" y="13" width="18" height="16" rx="5" fill="#f5ede0"/>
+            <ellipse cx="43" cy="13" rx="3.5" ry="5" fill="#f5ede0"/>
+            <ellipse cx="43" cy="13" rx="2"   ry="3" fill="#f7b8cf"/>
+            <rect x="46" y="8"  width="3"  height="7"  rx="1.5" fill="#c9a07a"/>
+            <circle cx="54" cy="18" r="2.5" fill="#2c1a0e"/>
+            <circle cx="55" cy="17" r="0.9" fill="white"/>
+            <rect x="56" y="22" width="7"  height="5"  rx="2.5" fill="#f7b8cf"/>
+            <circle cx="58" cy="24" r="1" fill="#e8749a" opacity="0.6"/>
+            <circle cx="61" cy="24" r="1" fill="#e8749a" opacity="0.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cow-ground"></div>
+    </div>
+
+    <div class="sidebar-socials">
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" class="social-btn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://github.com/yourusername" target="_blank" class="social-btn" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="mailto:your@email.com" class="social-btn" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="content">
+
+    <!-- BIO -->
+    <section id="bio" class="section">
+      <div class="section-header">
+        <span class="section-tag">Hello there</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="bio-grid">
+        <div class="bio-text">
+          <p>
+            Hi! I'm <strong>Julie</strong> — a computer science student with a passion for building
+            elegant, user-centric software. I love turning complex problems into clean, simple solutions
+            (and occasionally sneak cow stickers onto my laptop).
+          </p>
+          <p>
+            My interests span full-stack development, machine learning, and human-computer interaction.
+            When I'm not coding, you'll find me exploring hiking trails, obsessing over matcha lattes,
+            or trying to pet every highland cow I see.
+          </p>
+          <p>
+            I'm actively looking for internship and full-time opportunities where I can contribute to
+            meaningful projects and keep growing as an engineer.
+          </p>
+          <div class="bio-badges">
+            <span class="badge">Open to Work</span>
+            <span class="badge">Full-Stack</span>
+            <span class="badge">ML Enthusiast</span>
+          </div>
+        </div>
+        <div class="bio-img-wrap">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Cow_female_black_white.jpg/800px-Cow_female_black_white.jpg"
+            alt="A friendly cow"
+            class="bio-img"
+          />
+          <p class="img-caption">spirit animal loading...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="section-header">
+        <span class="section-tag">My path</span>
+        <h2 class="section-title">Education</h2>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2018</span>
+            <p class="timeline-label">High School — STEM Focus</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2022</span>
+            <p class="timeline-label">Started CS Degree</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023</span>
+            <p class="timeline-label">First Research Lab Position</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026</span>
+            <p class="timeline-label">Expected Graduation 🎓</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION CARDS -->
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Highland_cow_2009.jpg/800px-Highland_cow_2009.jpg"
+              alt="University"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">B.S. Computer Science</span>
+              <span class="card-date">Aug 2022 — May 2026</span>
+            </div>
+            <h3 class="card-title">State University of Placeholder</h3>
+            <p class="card-desc">
+              GPA: 3.9 / 4.0 · Dean's List every semester. Coursework in algorithms, operating systems,
+              machine learning, databases, and software engineering. Active member of the ACM chapter
+              and Women in CS club.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="section-header">
+        <span class="section-tag">Where I've been</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+
+      <div class="cards-grid">
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Highland_cattle_at_the_Calgary_Zoo.jpg/800px-Highland_cattle_at_the_Calgary_Zoo.jpg"
+              alt="Tech Company"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Software Engineering Intern</span>
+              <span class="card-date">Jun 2025 — Aug 2025</span>
+            </div>
+            <h3 class="card-title">Placeholder Tech Co.</h3>
+            <p class="card-desc">
+              Built and shipped three new API endpoints that reduced client load times by 40%.
+              Collaborated cross-functionally with design and product to deliver a redesigned
+              dashboard used by 10k+ daily active users. Wrote comprehensive unit and integration tests.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Scottish_Highland_Cow_-_geograph.org.uk_-_573533.jpg/800px-Scottish_Highland_Cow_-_geograph.org.uk_-_573533.jpg"
+              alt="Research Lab"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Undergraduate Researcher</span>
+              <span class="card-date">Jan 2024 — Present</span>
+            </div>
+            <h3 class="card-title">University NLP Lab</h3>
+            <p class="card-desc">
+              Investigating bias mitigation techniques in large language models under Prof. Placeholder.
+              Implemented a custom fine-tuning pipeline in PyTorch, achieving a 15% reduction in
+              demographic bias scores on standard benchmarks. Co-author on an upcoming workshop paper.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Highland_cow_2009.jpg/800px-Highland_cow_2009.jpg"
+              alt="Teaching Assistant"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Teaching Assistant</span>
+              <span class="card-date">Aug 2023 — Dec 2023</span>
+            </div>
+            <h3 class="card-title">CS 101: Introduction to Programming</h3>
+            <p class="card-desc">
+              Led weekly lab sections of 25 students, held office hours, and graded assignments for
+              the intro Python course. Developed supplementary learning materials adopted by the
+              department for the following semester.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="section-tag">Things I've built</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="cards-grid">
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Cow_female_black_white.jpg/800px-Cow_female_black_white.jpg"
+              alt="Project"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Full-Stack Web App</span>
+              <span class="card-date">2025</span>
+            </div>
+            <h3 class="card-title">MooNote — Smart Study Planner</h3>
+            <p class="card-desc">
+              A React + Node.js study planner that uses spaced repetition algorithms to optimize
+              review schedules. Features OAuth login, real-time sync, and a REST API.
+              Deployed on Vercel with a PostgreSQL backend.
+            </p>
+            <div class="card-links">
+              <a href="#" class="card-link">GitHub →</a>
+              <a href="#" class="card-link">Live Demo →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Highland_cattle_at_the_Calgary_Zoo.jpg/800px-Highland_cattle_at_the_Calgary_Zoo.jpg"
+              alt="Project"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Machine Learning</span>
+              <span class="card-date">2024</span>
+            </div>
+            <h3 class="card-title">HerdSense — Livestock Health Classifier</h3>
+            <p class="card-desc">
+              CNN-based image classifier trained to detect common cattle health indicators from
+              photos. Achieved 91% accuracy on the validation set. Built with PyTorch and deployed
+              as a Flask API with a simple drag-and-drop interface.
+            </p>
+            <div class="card-links">
+              <a href="#" class="card-link">GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Scottish_Highland_Cow_-_geograph.org.uk_-_573533.jpg/800px-Scottish_Highland_Cow_-_geograph.org.uk_-_573533.jpg"
+              alt="Project"
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">CLI Tool</span>
+              <span class="card-date">2024</span>
+            </div>
+            <h3 class="card-title">GrazePath — Git Workflow Automator</h3>
+            <p class="card-desc">
+              A command-line tool written in Go that automates repetitive Git workflows: branch
+              naming conventions, PR template population, and CI status checks. Used by my team
+              during a hackathon to save ~2 hours of setup per sprint.
+            </p>
+            <div class="card-links">
+              <a href="#" class="card-link">GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <span class="section-tag">My toolkit</span>
+        <h2 class="section-title">Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Languages</h3>
+          <div class="skill-pills">
+            <span class="pill">Python</span>
+            <span class="pill">JavaScript / TypeScript</span>
+            <span class="pill">Java</span>
+            <span class="pill">Go</span>
+            <span class="pill">C / C++</span>
+            <span class="pill">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Frameworks & Libraries</h3>
+          <div class="skill-pills">
+            <span class="pill">React</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Express</span>
+            <span class="pill">PyTorch</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Next.js</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Tools & Platforms</h3>
+          <div class="skill-pills">
+            <span class="pill">Git / GitHub</span>
+            <span class="pill">Docker</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">AWS</span>
+            <span class="pill">Linux</span>
+            <span class="pill">Figma</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">CS Concepts</h3>
+          <div class="skill-pills">
+            <span class="pill">Data Structures & Algorithms</span>
+            <span class="pill">System Design</span>
+            <span class="pill">Machine Learning</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Agile / Scrum</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <span class="section-tag">Let's connect</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <p class="contact-platform">LinkedIn</p>
+            <p class="contact-handle">linkedin.com/in/yourhandle</p>
+          </div>
+        </a>
+
+        <a href="https://github.com/yourusername" target="_blank" class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </div>
+          <div>
+            <p class="contact-platform">GitHub</p>
+            <p class="contact-handle">github.com/yourusername</p>
+          </div>
+        </a>
+
+        <a href="mailto:your@email.com" class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <p class="contact-platform">Email</p>
+            <p class="contact-handle">your@email.com</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="form-wrap">
+        <h3 class="form-title">Send me a message</h3>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sender-email">Your Email</label>
+              <input type="email" id="sender-email" name="sender-email" placeholder="hello@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Tell me something nice..." required></textarea>
+          </div>
+          <button type="submit" class="send-btn">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+          <p class="form-note" id="form-status"></p>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
